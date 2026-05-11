@@ -2,6 +2,8 @@
 
 use App\Http\Controllers\API\LecturerAPIController;
 use App\Http\Controllers\API\SubjectAPIController;
+use App\Http\Controllers\Api\OwnerApiController;
+use App\Http\Controllers\Api\CarApiController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -18,3 +20,7 @@ Route::delete('/lecturers/{id}', [LecturerAPIController::class, 'destroy'] );
 
 
 Route::resource('subjects', SubjectAPIController::class)->only('index', 'show', 'store', 'update', 'destroy');
+
+Route::apiResource('owners', OwnerApiController::class);
+
+Route::apiResource('cars', CarApiController::class);

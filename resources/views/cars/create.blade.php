@@ -16,7 +16,9 @@
         </div>
     @endif
 
-    <form action="{{ route('cars.store') }}" method="POST">
+    <form action="{{ route('cars.store') }}"
+          method="POST"
+          enctype="multipart/form-data">
         @csrf
 
         {{-- Markė --}}
@@ -130,6 +132,25 @@
                     {{ $message }}
                 </div>
             @enderror
+        </div>
+
+        <div class="mb-3">
+
+            <label class="form-label">
+                Automobilio nuotraukos
+            </label>
+
+            <input type="file"
+                   name="images[]"
+                   multiple
+                   class="form-control">
+
+            @error('images')
+            <div class="text-danger">
+                {{ $message }}
+            </div>
+            @enderror
+
         </div>
 
         <button type="submit" class="btn btn-primary">
